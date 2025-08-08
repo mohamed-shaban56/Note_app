@@ -4,7 +4,8 @@ import 'package:project/views/widgets/custom_search_icon.dart';
 class CustomAppBar extends StatelessWidget {
   final IconData icon;
   final String title;
-  const CustomAppBar({required this.icon,required this.title});
+  final Function()? onpressed;
+  const CustomAppBar({required this.icon, required this.title, this.onpressed});
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -12,9 +13,9 @@ class CustomAppBar extends StatelessWidget {
       children: [
         Text(
           title,
-          style: TextStyle(fontSize: 30, color: Colors.white),
+          style: const TextStyle(fontSize: 30, color: Colors.white),
         ),
-        CustomSearchIcon(icon: icon)
+        CustomSearchIcon(onpressed: onpressed, icon: icon)
       ],
     );
   }

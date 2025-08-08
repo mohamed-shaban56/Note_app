@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:project/constant.dart';
 
+import 'package:project/constant.dart';
 
 class CustomTextfild extends StatelessWidget {
   final String hinttext;
-  final Function(String)? onsubmitted;
+  final void Function(String)? onchanged;
   final int maxLine;
-  CustomTextfild({required this.hinttext, this.onsubmitted,this.maxLine=1});
+  CustomTextfild({required this.hinttext, this.onchanged, this.maxLine = 1});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +14,7 @@ class CustomTextfild extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 8),
       child: TextField(
           cursorColor: KPrimarycolor,
-          onSubmitted: onsubmitted,
+          onChanged: onchanged,
           maxLines: maxLine,
           decoration: InputDecoration(
             hintText: hinttext,
